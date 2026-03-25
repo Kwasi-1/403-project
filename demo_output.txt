@@ -1,0 +1,110 @@
+
+══════════════════════════════════════════════════════════
+  DCIT 403 — Intelligent Traffic Light Controller
+  Prometheus Methodology — Phase 5 Prototype
+══════════════════════════════════════════════════════════
+
+[11:46:20] [EmergencyHandlerAgent     ] Started. Monitoring emergency transponder.
+[11:46:20] [PedestrianManagerAgent    ] Started. Monitoring crossing buttons.
+[11:46:20] [TrafficControllerAgent    ] Started. Running NormalCyclePlan.
+[11:46:20] [TrafficControllerAgent    ] ═══ CYCLE 1 START (NormalCyclePlan) ═══
+[11:46:20] [TrafficControllerAgent    ] PERCEPT: Queues — North: 3, South: 8, East: 6, West: 3 | Peak: False
+[11:46:20] [TrafficControllerAgent    ] DECIDE : Serving South lane for 15s (queue=8)
+[11:46:20] [TrafficControllerAgent    ] LOG    : [SetSignal] South → GREEN
+
+──────────────────────────────────────────────────────────
+                    INTERSECTION STATE                  
+──────────────────────────────────────────────────────────
+  North   🔴 RED      Queue: [███░░░░░░░░░░░░░░░░░]  3
+  South   🟢 GREEN    Queue: [████████░░░░░░░░░░░░]  8 ◄ ACTIVE
+  East    🔴 RED      Queue: [██████░░░░░░░░░░░░░░]  6
+  West    🔴 RED      Queue: [███░░░░░░░░░░░░░░░░░]  3
+──────────────────────────────────────────────────────────
+
+[11:46:22] [PedestrianManagerAgent    ] PERCEPT: Button pressed — North side
+[11:46:22] [PedestrianManagerAgent    ] ACTION : Sent PEDESTRIAN_REQUEST(North) → Controller
+[11:46:23] [EmergencyHandlerAgent     ] PERCEPT: Emergency signal — Ambulance approaching from West!
+[11:46:23] [EmergencyHandlerAgent     ] ACTION : Sent EMERGENCY_PREEMPT(West) → Controller
+[11:46:23] [TrafficControllerAgent    ] DECIDE : Emergency interrupt mid-phase!
+[11:46:23] [TrafficControllerAgent    ] LOG    : [SetSignal] South → RED
+[11:46:23] [TrafficControllerAgent    ] ⚠ EmergencyPreemptPlan: Ambulance from West!
+[11:46:23] [TrafficControllerAgent    ] ACTION : All lanes → RED (clearance)
+[11:46:24] [PedestrianManagerAgent    ] PERCEPT: Button pressed — North side
+[11:46:25] [TrafficControllerAgent    ] LOG    : [SetSignal] West → GREEN
+
+──────────────────────────────────────────────────────────
+                    INTERSECTION STATE                  
+──────────────────────────────────────────────────────────
+  North   🔴 RED      Queue: [███░░░░░░░░░░░░░░░░░]  3
+  South   🔴 RED      Queue: [████████░░░░░░░░░░░░]  8
+  East    🔴 RED      Queue: [██████░░░░░░░░░░░░░░]  6
+  West    🟢 GREEN    Queue: [███░░░░░░░░░░░░░░░░░]  3 ◄ ACTIVE
+──────────────────────────────────────────────────────────
+
+[11:46:25] [TrafficControllerAgent    ] ACTION : West → GREEN for emergency vehicle 🚨
+[11:46:25] [TrafficControllerAgent    ] ACTION : Sent PREEMPT_ACKNOWLEDGED → EmergencyHandlerAgent
+[11:46:25] [TrafficControllerAgent    ] PERCEPT: Waiting for VEHICLE_CLEARED...
+[11:46:25] [EmergencyHandlerAgent     ] PERCEPT: PREEMPT_ACKNOWLEDGED received. Clearance time: 5s
+[11:46:26] [PedestrianManagerAgent    ] PERCEPT: Button pressed — East side
+[11:46:30] [EmergencyHandlerAgent     ] ACTION : Sent VEHICLE_CLEARED(West) → Controller
+[11:46:30] [TrafficControllerAgent    ] PERCEPT: VEHICLE_CLEARED received.
+[11:46:30] [TrafficControllerAgent    ] ACTION : Sent RESUME_NORMAL_CYCLE → EmergencyHandlerAgent
+[11:46:30] [TrafficControllerAgent    ] ACTION : Resuming NormalCyclePlan.
+[11:46:30] [TrafficControllerAgent    ] ═══ CYCLE 2 START (NormalCyclePlan) ═══
+[11:46:30] [TrafficControllerAgent    ] PERCEPT: Queues — North: 4, South: 7, East: 6, West: 7 | Peak: False
+[11:46:30] [TrafficControllerAgent    ] DECIDE : Serving South lane for 15s (queue=7)
+[11:46:30] [TrafficControllerAgent    ] LOG    : [SetSignal] South → GREEN
+
+──────────────────────────────────────────────────────────
+                    INTERSECTION STATE                  
+──────────────────────────────────────────────────────────
+  North   🔴 RED      Queue: [████░░░░░░░░░░░░░░░░]  4
+  South   🟢 GREEN    Queue: [███████░░░░░░░░░░░░░]  7 ◄ ACTIVE
+  East    🔴 RED      Queue: [██████░░░░░░░░░░░░░░]  6
+  West    🔴 RED      Queue: [███████░░░░░░░░░░░░░]  7
+──────────────────────────────────────────────────────────
+
+[11:46:33] [EmergencyHandlerAgent     ] PERCEPT: Received RESUME_NORMAL_CYCLE. Standby.
+[11:46:45] [TrafficControllerAgent    ] LOG    : [SetSignal] South → YELLOW
+[11:46:45] [TrafficControllerAgent    ] ACTION : South → YELLOW (2s)
+[11:46:48] [EmergencyHandlerAgent     ] PERCEPT: Emergency signal — Fire Truck approaching from West!
+[11:46:48] [EmergencyHandlerAgent     ] ACTION : Sent EMERGENCY_PREEMPT(West) → Controller
+[11:46:48] [TrafficControllerAgent    ] ═══ CYCLE 3 START (NormalCyclePlan) ═══
+[11:46:48] [TrafficControllerAgent    ] PERCEPT: Queues — North: 5, South: 10, East: 4, West: 9 | Peak: False
+[11:46:48] [TrafficControllerAgent    ] DECIDE : Serving South lane for 15s (queue=10)
+[11:46:48] [TrafficControllerAgent    ] LOG    : [SetSignal] South → GREEN
+
+──────────────────────────────────────────────────────────
+                    INTERSECTION STATE                  
+──────────────────────────────────────────────────────────
+  North   🔴 RED      Queue: [█████░░░░░░░░░░░░░░░]  5
+  South   🟢 GREEN    Queue: [██████████░░░░░░░░░░] 10 ◄ ACTIVE
+  East    🔴 RED      Queue: [████░░░░░░░░░░░░░░░░]  4
+  West    🔴 RED      Queue: [█████████░░░░░░░░░░░]  9
+──────────────────────────────────────────────────────────
+
+[11:46:50] [PedestrianManagerAgent    ] PERCEPT: Button pressed — East side
+[11:46:58] [EmergencyHandlerAgent     ] WARNING: No acknowledgement received from Controller.
+[11:47:03] [TrafficControllerAgent    ] LOG    : [SetSignal] South → YELLOW
+[11:47:03] [TrafficControllerAgent    ] ACTION : South → YELLOW (2s)
+
+══════════════════════════════════════════════════════════
+             SIMULATION COMPLETE — EVENT LOG            
+══════════════════════════════════════════════════════════
+  Total cycles run   : 3
+  Total events logged: 7
+
+  Final Queue Counts:
+    North : 3 vehicles
+    South : 11 vehicles
+    East  : 6 vehicles
+    West  : 12 vehicles
+
+  Final Wait Times:
+    North : 30.0s
+    South : 0.0s
+    East  : 30.0s
+    West  : 30.0s
+══════════════════════════════════════════════════════════
+
+Simulation ended. All agents shutting down.
